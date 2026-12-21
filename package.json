@@ -1,0 +1,22 @@
+{
+  "name": "building-designer",
+  "productName": "Building Designer",
+  "version": "0.2.0",
+  "description": "Modular building designer: a 2D floor planner with floors as layers, beside a live 3D view with scale characters and reference meshes; exports GLB, glTF, FBX, OBJ, STL, PLY and USDZ, and into Hyperborea projects",
+  "main": "main.js",
+  "author": "captaincael",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "vendor": "node scripts/vendor.js",
+    "test": "node test/model.js && node test/walls.js && node test/geom.js && node test/hyperborea.js",
+    "test-ui": "node test/ui.js && node test/ui_edit.js && node test/ui_adjust.js && node test/ui_roof.js && node test/ui_tree.js && node test/mesh.js",
+    "build-win": "node scripts/vendor.js && electron-packager . \"Building Designer\" --platform=win32 --arch=x64 --icon=icon.ico --out=dist --overwrite --ignore=^/dist --ignore=^/test --ignore=^/node_modules --ignore=^/scripts --ignore=^/\\.idea"
+  },
+  "devDependencies": {
+    "@electron/packager": "^18.3.6",
+    "clipper-lib": "6.4.2",
+    "electron": "^33.2.1",
+    "three": "^0.171.0"
+  }
+}

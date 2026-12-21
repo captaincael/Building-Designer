@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; connect-src 'self' data: blob:">
+<title>Building Designer</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body spellcheck="false">
+<div id="app">
+  <div id="top">
+    <div class="brand"><span class="sigil">◈</span> BUILDING <b>DESIGNER</b></div>
+    <button data-act="new" title="New building">New</button>
+    <button data-act="open" title="Open a .bldg (Ctrl+O)">Open</button>
+    <button data-act="save" title="Save (Ctrl+S)">Save</button>
+    <button data-act="saveas" title="Save as (Ctrl+Shift+S)">Save as</button>
+    <span class="gap"></span>
+    <button class="icon" data-act="undo" title="Undo (Ctrl+Z)">↶</button>
+    <button class="icon" data-act="redo" title="Redo (Ctrl+Y)">↷</button>
+    <span class="gap"></span>
+    <div class="seg" id="layout"><button data-layout="plan" title="2D plan only">2D</button><button data-layout="split" title="Plan and 3D side by side (Tab switches)">Split</button><button data-layout="view" title="3D view only">3D</button></div>
+    <span class="sep"></span>
+    <span id="docname"></span>
+    <button data-act="hyperborea" title="Export into a Hyperborea game project (Ctrl+Shift+E)">To Hyperborea</button>
+    <button class="primary" data-act="export" title="Export a mesh file (GLB, glTF, FBX, OBJ, STL, PLY, USDZ) or a picture of the plan (Ctrl+E)">Export</button>
+    <button class="icon" data-act="help" title="Help and shortcuts (?)">?</button>
+  </div>
+  <div id="tools"></div>
+  <div id="main">
+    <div id="left">
+      <div class="phead">Floors</div>
+      <div id="opac"><span>Opacity</span><input type="range" id="opacity" min="5" max="100"><b id="opacityV"></b></div>
+      <div id="layers"></div>
+      <div id="lbtns">
+        <button data-act="addFloor" title="Add a floor over the active one">+ Floor</button>
+        <button data-act="addBasement" title="Add a basement under the lowest floor">+ Basement</button>
+        <button data-act="addRoof" title="Add the roof layer">+ Roof</button>
+        <button data-act="dupFloor" title="Duplicate the active floor over itself (Ctrl+J)">Duplicate</button>
+        <button data-act="delFloor" class="danger" title="Delete the active floor">Delete</button>
+      </div>
+    </div>
+    <div id="planWrap">
+      <canvas id="plan"></canvas>
+      <input id="dimEdit" class="hidden" spellcheck="false" aria-label="Length">
+      <div id="planTools">
+        <label title="Show the neighbouring floors faintly, to line walls up">Onion skin <select id="onion"><option value="off">Off</option><option value="below">Below</option><option value="above">Above</option><option value="both">Both</option></select></label>
+        <button data-act="framePlan" title="Fit the plan (F)">Fit</button>
+        <span id="zoom"></span>
+      </div>
+      <div id="hint"></div>
+    </div>
+    <div id="split" title="Drag to resize"></div>
+    <div id="viewWrap">
+      <div id="vhost"></div>
+      <div id="vtools">
+        <div class="seg" id="mode"><button data-mode="all" title="Every visible floor">All</button><button data-mode="upto" title="Up to the active floor">Up to active</button><button data-mode="only" title="The active floor alone">Active</button><button data-mode="cut" title="Up to the active floor, cut 1.2 m above it to look inside">Section</button></div>
+        <button data-act="frame3d" title="Fit the building">Fit</button>
+        <button data-act="viewTop" title="Look straight down">Top</button>
+        <button data-act="walk" title="Walk through it at eye height (WASD, drag to look, Esc to leave)">Walk</button>
+        <label title="Pull the floors apart">Explode <input type="range" id="explode" min="0" max="100" value="0"></label>
+      </div>
+      <div id="vmsg" class="hidden"></div>
+    </div>
+  </div>
+  <div id="props"></div>
+  <div id="problems"><div id="probBar"></div><div id="probList" class="hidden"></div></div>
+</div>
+<div id="modalBack" class="hidden"><div id="modal"></div></div>
+<div id="toast" class="hidden"></div>
+<script src="vendor/clipper/clipper.js"></script>
+<script src="js/model.js"></script>
+<script src="js/geom.js"></script>
+<script src="js/app.js"></script>
+<script type="module" src="js/viewer.js"></script>
+</body>
+</html>
